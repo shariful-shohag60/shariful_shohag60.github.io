@@ -735,3 +735,104 @@ body {
  .academic-item:not(:last-child)::after { left:auto; right:6px; top:3.1rem; bottom:-1rem; }
 }
 @media(prefers-reduced-motion:reduce) { .academic-highlight::after { display:none; } .skill-card,.award-card { transition:none; } }
+
+
+/* =====================================================
+   RENEWABLE ENERGY VISUAL BANNER
+   Homepage — Below Navigation
+===================================================== */
+
+.energy-banner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    width: 100%;
+    height: clamp(180px, 23vw, 290px);
+    overflow: hidden;
+    isolation: isolate;
+    background: #101c2b;
+
+    /* Soft shadow below the image banner */
+    box-shadow: 0 12px 30px rgba(10, 25, 45, 0.20);
+}
+
+.energy-image {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+}
+
+.energy-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+/* Individual image positioning */
+.energy-image.transmission img {
+    object-position: center 48%;
+}
+
+.energy-image.wind img {
+    object-position: center 48%;
+}
+
+.energy-image.solar img {
+    object-position: center 55%;
+}
+
+/* Subtle image interaction */
+.energy-banner:hover .energy-image img {
+    transform: scale(1.035);
+}
+
+/* Unified dark overlay */
+.energy-banner-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(8, 18, 32, 0.05) 0%,
+        rgba(8, 18, 32, 0.12) 55%,
+        rgba(8, 18, 32, 0.38) 100%
+    );
+}
+
+/* Soft transitions between images */
+.energy-image:not(:last-of-type)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 35px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(12, 24, 40, 0.15)
+    );
+    pointer-events: none;
+}
+
+/* Responsive layout */
+@media (max-width: 700px) {
+    .energy-banner {
+        height: 190px;
+    }
+}
+
+@media (max-width: 480px) {
+    .energy-banner {
+        height: 155px;
+    }
+
+    .energy-image img {
+        object-position: center;
+    }
+}
+
