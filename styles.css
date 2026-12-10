@@ -836,3 +836,84 @@ body {
     }
 }
 
+/* ==========================================
+   HERO BACKGROUND — ENERGY IMAGE SHADOW
+========================================== */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Three energy images as background */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(8, 20, 35, 0.78),
+            rgba(8, 20, 35, 0.48),
+            rgba(8, 20, 35, 0.30)
+        ),
+        url("Transmission_line.webp"),
+        url("Wind.webp"),
+        url("PV.webp");
+
+    background-size:
+        100% 100%,
+        34% 100%,
+        34% 100%,
+        34% 100%;
+
+    background-position:
+        center,
+        left center,
+        center center,
+        right center;
+
+    background-repeat: no-repeat;
+
+    /* Background shadow effect */
+    box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.35);
+
+    filter: drop-shadow(
+        0 15px 25px rgba(0, 0, 0, 0.30)
+    );
+}
+
+/* Keep hero content above background */
+.hero-copy,
+.hero-visual {
+    position: relative;
+    z-index: 1;
+}
+
+/* Improve text readability */
+.hero h1,
+.hero .role,
+.hero .tagline {
+    color: #ffffff;
+}
+
+/* Responsive background */
+@media (max-width: 600px) {
+    .hero::before {
+        background-position:
+            center,
+            left center,
+            center center,
+            right center;
+
+        background-size:
+            100% 100%,
+            45% 100%,
+            45% 100%,
+            45% 100%;
+    }
+}
+
