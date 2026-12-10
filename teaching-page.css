@@ -1,0 +1,234 @@
+/* Teaching page — academic editorial styling */
+.teaching-page {
+  --teach-ink: #182923;
+  --teach-muted: #68756e;
+  --teach-line: #dce4de;
+  --teach-paper: #f7f8f6;
+  --teach-green: #2d6650;
+  --teach-soft: #edf2ed;
+  background: var(--teach-paper);
+  color: var(--teach-ink);
+}
+
+.teaching-main {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(58px, 8vw, 104px) 0 88px;
+}
+
+.teaching-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(270px, .72fr);
+  align-items: center;
+  gap: clamp(36px, 7vw, 100px);
+  padding-bottom: clamp(54px, 7vw, 88px);
+}
+
+.teaching-hero .eyebrow,
+.department-heading .eyebrow,
+.teaching-statement .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 20px;
+  color: var(--teach-green);
+  font: 500 .72rem/1.4 "IBM Plex Mono", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.eyebrow-rule {
+  display: inline-block;
+  width: 27px;
+  height: 1px;
+  background: currentColor;
+}
+
+.teaching-hero h1 {
+  max-width: 720px;
+  margin: 0;
+  color: var(--teach-ink);
+  font: 500 clamp(3.5rem, 7.5vw, 6.4rem)/.99 "Fraunces", Georgia, serif;
+  letter-spacing: -.055em;
+}
+
+.teaching-hero h1 em {
+  color: var(--teach-green);
+  font-weight: 500;
+}
+
+.teaching-intro {
+  max-width: 650px;
+  margin: 28px 0 24px;
+  color: #59675f;
+  font: 400 clamp(1rem, 1.5vw, 1.13rem)/1.85 "Inter", sans-serif;
+}
+
+.teaching-intro strong {
+  color: var(--teach-ink);
+  font-weight: 700;
+}
+
+.teaching-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #8ca596;
+  color: var(--teach-green);
+  font: 600 .9rem "Inter", sans-serif;
+  text-decoration: none;
+  transition: gap .2s ease, color .2s ease;
+}
+
+.teaching-contact-link:hover { gap: 18px; color: #173e2e; }
+
+.teaching-summary {
+  position: relative;
+  overflow: hidden;
+  padding: 27px 29px 25px;
+  border: 1px solid #d8e2da;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #fff 0%, #eef3ee 100%);
+  box-shadow: 0 20px 55px rgba(32, 58, 43, .08), 0 3px 10px rgba(32, 58, 43, .04);
+}
+
+.teaching-summary::after {
+  position: absolute;
+  right: -60px;
+  bottom: -100px;
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(45, 102, 80, .13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 25px rgba(45, 102, 80, .035), 0 0 0 52px rgba(45, 102, 80, .025);
+  content: "";
+  pointer-events: none;
+}
+
+.summary-topline, .course-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summary-kicker {
+  color: #718078;
+  font: 500 .65rem "IBM Plex Mono", monospace;
+  letter-spacing: .12em;
+}
+
+.summary-symbol { color: var(--teach-green); font-size: 1.2rem; }
+.summary-years { display: flex; align-items: baseline; gap: 12px; margin: 25px 0 2px; }
+.summary-number {
+  color: var(--teach-green);
+  font: 500 clamp(5rem, 8vw, 6.7rem)/.9 "Fraunces", Georgia, serif;
+  letter-spacing: -.07em;
+}
+.summary-unit { color: #77857c; font: 500 .75rem "IBM Plex Mono", monospace; letter-spacing: .12em; }
+.summary-caption { margin: 14px 0 22px; color: #34483c; font: 600 .96rem/1.65 "Inter", sans-serif; }
+.summary-divider { height: 1px; background: #d6e0d8; }
+.summary-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 19px; }
+.summary-facts div { display: flex; flex-direction: column; gap: 5px; }
+.summary-facts strong { color: var(--teach-ink); font: 500 1.65rem "Fraunces", Georgia, serif; }
+.summary-facts span { color: #728077; font: 500 .68rem/1.4 "IBM Plex Mono", monospace; }
+
+.teaching-overview {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 21px 0;
+  border-top: 1px solid var(--teach-line);
+  border-bottom: 1px solid var(--teach-line);
+}
+.overview-label { color: #87928b; font: 500 .62rem/1.5 "IBM Plex Mono", monospace; letter-spacing: .1em; }
+.overview-item { display: flex; align-items: center; gap: 10px; color: #42534a; font: 500 .78rem "Inter", sans-serif; }
+.overview-index { color: var(--teach-green); font: 500 .65rem "IBM Plex Mono", monospace; }
+
+.teaching-section { padding-top: clamp(62px, 7vw, 88px); }
+.department-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  margin-bottom: 27px;
+}
+.department-heading .eyebrow { margin-bottom: 12px; }
+.department-heading h2 {
+  margin: 0;
+  color: var(--teach-ink);
+  font: 500 clamp(1.8rem, 3.5vw, 2.7rem)/1.12 "Fraunces", Georgia, serif;
+  letter-spacing: -.035em;
+}
+.department-description { max-width: 650px; margin: 12px 0 0; color: var(--teach-muted); font: 400 .9rem/1.7 "Inter", sans-serif; }
+.department-count { display: flex; flex-direction: column; align-items: flex-end; flex: 0 0 auto; padding-bottom: 4px; }
+.department-count strong { color: var(--teach-green); font: 500 2rem/1 "Fraunces", Georgia, serif; }
+.department-count span { margin-top: 5px; color: #89958d; font: 500 .6rem "IBM Plex Mono", monospace; letter-spacing: .12em; }
+
+.course-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.course-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.course-card {
+  position: relative;
+  display: flex;
+  min-height: 184px;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: 20px 19px 22px;
+  border: 1px solid #dfe6e0;
+  border-radius: 4px;
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 5px 18px rgba(27, 49, 36, .025);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.course-card:hover {
+  transform: translateY(-4px);
+  border-color: #b7cbbd;
+  box-shadow: 0 15px 32px rgba(27, 49, 36, .09);
+}
+.course-code { color: var(--teach-green); font: 500 .72rem "IBM Plex Mono", monospace; letter-spacing: .04em; }
+.course-number { color: #a0aaa3; font: 400 .65rem "IBM Plex Mono", monospace; }
+.course-card h3 { margin: 29px 0 8px; color: #203329; font: 500 1.2rem/1.2 "Fraunces", Georgia, serif; }
+.course-card p { margin: 0; color: #849087; font: 400 .7rem "Inter", sans-serif; }
+.course-accent { width: 30px; height: 2px; margin-top: auto; padding-top: 15px; background: linear-gradient(90deg, var(--teach-green) 0 30px, transparent 30px); }
+
+.math-section { padding-top: 70px; }
+.teaching-statement {
+  display: grid;
+  grid-template-columns: 75px 1fr;
+  gap: 22px;
+  margin-top: clamp(68px, 8vw, 100px);
+  padding: clamp(27px, 5vw, 48px);
+  border-left: 3px solid var(--teach-green);
+  background: #edf2ed;
+}
+.statement-mark { color: #9aafa0; font: 500 6rem/.8 "Fraunces", Georgia, serif; }
+.teaching-statement .eyebrow { margin-bottom: 13px; }
+.teaching-statement h2 { max-width: 720px; margin: 0; color: var(--teach-ink); font: 500 clamp(1.7rem, 3.5vw, 2.5rem)/1.18 "Fraunces", Georgia, serif; letter-spacing: -.025em; }
+.teaching-statement p:last-child { max-width: 760px; margin: 14px 0 0; color: #637168; font: 400 .9rem/1.8 "Inter", sans-serif; }
+
+.teaching-page .site-footer { margin-top: 0; }
+
+@media (max-width: 900px) {
+  .teaching-hero { grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr); gap: 34px; }
+  .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .teaching-overview { grid-template-columns: 1fr 1fr; row-gap: 15px; }
+  .overview-label { grid-column: 1 / -1; }
+}
+
+@media (max-width: 620px) {
+  .teaching-main { width: min(100% - 36px, 520px); padding-top: 48px; }
+  .teaching-hero { grid-template-columns: 1fr; gap: 32px; }
+  .teaching-hero h1 { font-size: clamp(3.35rem, 15vw, 5rem); }
+  .teaching-summary { max-width: 420px; }
+  .teaching-overview { grid-template-columns: 1fr; gap: 13px; }
+  .overview-label { grid-column: auto; margin-bottom: 3px; }
+  .department-heading { align-items: flex-start; }
+  .department-heading h2 { max-width: 450px; }
+  .course-grid, .course-grid-three { grid-template-columns: 1fr; }
+  .course-card { min-height: 155px; }
+  .course-card h3 { margin-top: 22px; }
+  .teaching-statement { grid-template-columns: 1fr; gap: 5px; }
+  .statement-mark { font-size: 4.5rem; }
+}
